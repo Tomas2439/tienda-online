@@ -1,59 +1,74 @@
-# TiendaOnline
+# 🛒 Tienda Online - Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+Aplicación web de gestión de productos (CRUD completo) desarrollada con **Angular** moderno en modo **Zoneless**, utilizando **Signals** para la reactividad, enrutamiento protegido con **Route Guards**, interceptores HTTP y persistencia de datos mediante una API REST.
 
-## Development server
+Este proyecto fue desarrollado como práctica integral de arquitectura Frontend, aplicando estándares actuales del ecosistema Angular y buenas prácticas de consumo de APIs.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 💡 ¿Por qué MockAPI.io en lugar de Firebase?
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Aunque muchos cursos tradicionales de Angular utilizan **Firebase Realtime Database** para simplificar la persistencia, en este proyecto se decidió reemplazarlo por **MockAPI.io** por las siguientes razones técnicas:
 
-## Code scaffolding
+* **Estándar REST real:** Firebase devuelve objetos anidados con claves autogeneradas y requiere sufijos propietarios (`.json`). MockAPI expone endpoints REST limpios que devuelven arrays JSON estándar, replicando exactamente el comportamiento de un backend profesional (Node.js/Express, Spring Boot, etc.).
+* **Desacoplamiento total (Sin *Vendor Lock-in*):** Al consumir una API REST estándar con `HttpClient`, el frontend queda completamente independiente del proveedor. Migrar esta aplicación a un backend propio en el futuro solo requiere cambiar la URL base en `ProductoService`.
+* **Autenticación y envío de tokens realista:** En lugar de pasar credenciales como parámetros en la URL (`?auth=token`), se implementó un **Interceptor funcional (`HttpInterceptorFn`)** que adjunta automáticamente el encabezado `Authorization: Bearer <token>` en cada petición saliente.
+* **Enfoque 100% Frontend:** Permite concentrar el desarrollo en la arquitectura de Angular (componentes, servicios, *Observables*, *Signals*, rutas y seguridad) sin depender de configuraciones de infraestructura ni sufrir pausas automáticas por inactividad.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## 🚀 Funcionalidades principales
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+* **CRUD completo de productos:** Listado, creación (`POST`), edición (`PUT`) y eliminación (`DELETE`) persistidos en la nube.
+* **Arquitectura Zoneless + Signals:** Detección de cambios optimizada sin `Zone.js`, actualizando la interfaz de forma reactiva al recibir respuestas asíncronas.
+* **Routing y manejo de errores:** Navegación SPA con rutas dinámicas (`/editar/:id`) y página de error 404 (`PaginaError`) para rutas inexistentes.
+* **Seguridad y Route Guards:** Protección de rutas sensibles (`/agregar` y `/editar/:id`) mediante `CanActivateFn` (`authGuard`), redirigiendo automáticamente al login si no existe una sesión activa.
+* **Interceptor HTTP:** Inyección automática de token JWT simulado en los headers de las peticiones.
+* **Deploy listo para SPA:** Configuración de redireccionamiento (`public/_redirects`) para soporte de rutas en **Netlify**.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## 🛠️ Stack Tecnológico
 
-To build the project run:
+* **Framework:** Angular (Standalone Components, Zoneless, Signals)
+* **Lenguaje:** TypeScript
+* **Estilos:** CSS3 (Diseño responsive con Flexbox)
+* **Peticiones HTTP:** `HttpClient` & RxJS (`Observables`)
+* **API / Persistencia:** MockAPI.io
+* **Hosting:** Netlify
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🔐 Credenciales de prueba
 
-## Running unit tests
+Para acceder a las rutas protegidas de creación, edición y eliminación de productos, iniciar sesión en `/login` con:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+* **Email:** `admin@tienda.com`
+* **Contraseña:** `123456`
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## ⚙️ Instalación y ejecución local
 
-For end-to-end (e2e) testing, run:
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/Tomas2439/tienda-online.git](https://github.com/Tomas2439/tienda-online.git)
+   cd tienda-online
+   ```
 
-```bash
-ng e2e
-```
+2. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+3. **Ejecutar en modo desarrollo:**
+   ```bash
+   ng serve -o
+   ```
+   La aplicación estará disponible en `http://localhost:4200/`.
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+4. **Compilar para producción:**
+   ```bash
+   ng build
+   ```
+   Los archivos compilados se generarán en `dist/tienda-online/browser`.
