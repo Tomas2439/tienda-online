@@ -51,8 +51,8 @@ Para acceder a las rutas protegidas de creación, edición y eliminación de pro
 ## ⚙️ Instalación y ejecución local
 
 1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/Tomas2439/tienda-online.git](https://github.com/Tomas2439/tienda-online.git)
+   ```code
+   git clone https://github.com/Tomas2439/tienda-online.git
    cd tienda-online
    ```
 
