@@ -1,0 +1,14 @@
+<section class="contenedor">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2>{{ titulo }}</h2>
+        <button (click)="irAgregar()">Agregar Producto</button>
+    </div>
+
+    <div class="grilla-productos">
+        @for (item of productos(); track item.id) {
+        <app-producto [producto]="item" />
+        } @empty {
+        <p>No hay productos disponibles.</p>
+        }
+    </div>
+</section>

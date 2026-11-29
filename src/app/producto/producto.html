@@ -1,0 +1,7 @@
+<div class="card-producto">
+  <h3>{{ producto.descripcion }}</h3>
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <p>Precio: <strong>${{ producto.precio }}</strong></p>
+    <button (click)="editarProducto(producto.id)">Editar</button>
+  </div>
+</div>

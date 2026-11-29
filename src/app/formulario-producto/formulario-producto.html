@@ -1,0 +1,31 @@
+<h2>{{ productoId !== null ? 'Editar Producto' : 'Agregar Producto' }}</h2>
+
+<form (ngSubmit)="guardarProducto()" class="formulario-producto">
+    <div class="campo">
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion" placeholder="Ej: Gorra" [(ngModel)]="descripcionInput" />
+    </div>
+
+    <div class="campo">
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" name="precio" placeholder="Ej: 50" [(ngModel)]="precioInput" />
+    </div>
+
+    <div style="display: flex; gap: 0.5rem;">
+        <button type="submit">Guardar</button>
+
+        @if (productoId !== null) {
+        <button type="button" (click)="borrarProducto()" style="background-color: #d32f2f;">
+            Borrar
+        </button>
+        }
+
+        <button type="button" (click)="cancelar()" style="background-color: #757575;">
+            Cancelar
+        </button>
+    </div>
+
+    @if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+    }
+</form>
